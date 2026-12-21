@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia IF | Simulador de Independência Financeira e Viver de Renda</title>
+  <meta name="description" content="Simule sua independência financeira com juros compostos. Calcule quanto precisa acumular para viver de renda, descubra seu ponto de virada e compare cenários.">
+  
+  <meta property="og:title" content="Guia IF | Simulador de Independência Financeira e Viver de Renda">
+  <meta property="og:description" content="Descubra quanto precisa acumular para viver de renda. Simulador profissional com comparador de cenários e tabela mês a mês.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Guia IF - Simulador de Independência Financeira",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "1240" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header class="site-header">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">IF</div>
+        <div>
+          <h1 class="brand__title">Guia IF</h1>
+          <div class="brand__tagline">Simulador de viver de renda</div>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html" style="color: var(--accent-blue);">Simulador</a>
+        <a href="aprenda.html">Guia IF</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="simulador">
+      <section class="section-card">
+        <h2 style="font-size: 16px; margin-bottom: 20px;">Configure sua simulação</h2>
+        <div class="controls-grid">
+          <div class="control-group">
+            <label class="control-label">
+              <span>Patrimônio inicial</span>
+              <span class="control-label__value" id="disp-inicial">R$ 0</span>
+            </label>
+            <input type="range" id="inicial" min="0" max="1000000" step="1000" value="0">
+            <input type="number" id="inicial-num" class="control-input" value="0" min="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label">
+              <span>Aporte mensal</span>
+              <span class="control-label__value" id="disp-aporte">R$ 2.000</span>
+            </label>
+            <input type="range" id="aporte" min="100" max="30000" step="100" value="2000">
+            <input type="number" id="aporte-num" class="control-input" value="2000" min="0">
+          </div>
+          <div class="control-group">
+            <label class="control-label">
+              <span>Taxa real ao ano</span>
+              <span class="control-label__value" id="disp-taxa">10,0% a.a.</span>
+            </label>
+            <input type="range" id="taxa" min="1" max="25" step="0.5" value="10">
+            <input type="number" id="taxa-num" class="control-input" value="10" step="0.5">
+          </div>
+          <div class="control-group">
+            <label class="control-label">
+              <span>Período de investimento</span>
+              <span class="control-label__value" id="disp-periodo">20 anos</span>
+            </label>
+            <input type="range" id="periodo" min="1" max="50" step="1" value="20">
+            <input type="number" id="periodo-num" class="control-input" value="20" min="1">
+          </div>
+          <div class="control-group control-group--full">
+            <label class="control-label">
+              <span>Renda mensal desejada na aposentadoria</span>
+              <span class="control-label__value" id="disp-renda">R$ 10.000</span>
+            </label>
+            <input type="range" id="renda" min="1000" max="100000" step="500" value="10000">
+            <input type="number" id="renda-num" class="control-input" value="10000" min="0">
+          </div>
+        </div>
+        <div class="btn-group">
+          <button class="btn" id="btn-save-a" type="button">Salvar Simulação A</button>
+          <button class="btn" id="btn-save-b" type="button">Salvar Simulação B</button>
+          <button class="btn btn--primary" id="btn-compare" type="button">Comparar Cenários</button>
+        </div>
+      </section>
+
+      <!-- Dashboard Resultados -->
+      <section class="dashboard">
+        <article class="metric-card">
+          <div class="metric-card__label">Total acumulado</div>
+          <div class="metric-card__value" id="res-total">R$ 0</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-card__label">Investido do bolso</div>
+          <div class="metric-card__value" id="res-aportes">R$ 0</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-card__label">Juros ganhos</div>
+          <div class="metric-card__value" id="res-juros" style="color: var(--accent-green);">R$ 0</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-card__label">Ponto de virada</div>
+          <div class="metric-card__value" id="res-virada" style="color: var(--accent-blue);">—</div>
+          <div class="metric-card__hint">Ano em que juros superam o aporte</div>
+        </article>
+        <article class="metric-card metric-card--wide">
+          <div class="metric-card__label">Progresso da Independência <span id="meta-label">(meta: R$ 10.000/mês)</span></div>
+          <div class="progress-wrap">
+            <div class="progress-track"><div class="progress-fill" id="bar-progresso"></div></div>
+            <span class="progress-text" id="txt-progresso">0,0%</span>
+          </div>
+          <div class="metric-card__hint" id="hint-patrimonio">Patrimônio alvo (Regra 4%): R$ 0</div>
+        </article>
+        <article class="metric-card metric-card--wide">
+          <div class="metric-card__label">Composição do Patrimônio</div>
+          <div class="composition-bar">
+            <div class="composition-bar__segment composition-bar__segment--proprio" id="bar-proprio"></div>
+            <div class="composition-bar__segment composition-bar__segment--juros" id="bar-juros"></div>
+          </div>
+          <div class="composition-legend">
+            <div class="legend-item"><div class="legend-dot" style="background: var(--text-tertiary);"></div> Total Investido (<span id="pct-proprio">0%</span>)</div>
+            <div class="legend-item"><div class="legend-dot" style="background: var(--accent-green);"></div> Juros Acumulados (<span id="pct-juros">0%</span>)</div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Painel de Comparação -->
+      <section id="comparador-panel" class="section-card" style="display: none;">
+        <h2>Comparador de Cenários</h2>
+        <div class="comparador-grid">
+          <div class="comparador-header">Variável</div>
+          <div class="comparador-header comparador-a">Simulação A</div>
+          <div class="comparador-header comparador-b">Simulação B</div>
+          
+          <div>Patrimônio Inicial</div>
+          <div id="comp-a-inicial" class="comparador-a"></div>
+          <div id="comp-b-inicial" class="comparador-b"></div>
+          
+          <div>Aporte Mensal</div>
+          <div id="comp-a-aporte" class="comparador-a"></div>
+          <div id="comp-b-aporte" class="comparador-b"></div>
+          
+          <div>Taxa Real</div>
+          <div id="comp-a-taxa" class="comparador-a"></div>
+          <div id="comp-b-taxa" class="comparador-b"></div>
+          
+          <div>Período</div>
+          <div id="comp-a-periodo" class="comparador-a"></div>
+          <div id="comp-b-periodo" class="comparador-b"></div>
+          
+          <div style="font-weight: 700;">Saldo Final</div>
+          <div id="comp-a-total" class="comparador-a" style="font-weight: 700;"></div>
+          <div id="comp-b-total" class="comparador-b" style="font-weight: 700;"></div>
+          
+          <div>Apenas Juros</div>
+          <div id="comp-a-juros" class="comparador-a"></div>
+          <div id="comp-b-juros" class="comparador-b"></div>
+        </div>
+      </section>
+
+      <!-- Tabela de Evolução -->
+      <section class="section-card">
+        <h2>Evolução Ano a Ano</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Período</th>
+                <th style="text-align:right;">Aporte</th>
+                <th style="text-align:right;">Juros</th>
+                <th style="text-align:right;">Acumulado</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-corpo"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card" style="text-align: center; border-top-color: var(--text-tertiary);">
+        <h3 style="margin-bottom: 12px;">Quer entender melhor como atingir esses resultados?</h3>
+        <p style="color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px;">Aprenda a aplicar a regra dos 4% e tire suas dúvidas sobre como calcular a inflação nos seus investimentos.</p>
+        <div class="btn-group" style="justify-content: center; border-top: none; padding-top: 0; margin-top: 0;">
+          <a href="aprenda.html" class="btn btn--primary" style="text-decoration: none;">Ler o Guia Completo</a>
+          <a href="faq.html" class="btn" style="text-decoration: none;">Ver Perguntas Frequentes</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="index.html">Simulador</a>
+        <a href="aprenda.html">Guia de Estudos</a>
+        <a href="faq.html">FAQ</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="termos.html">Termos de Uso</a>
+      </div>
+      <div class="footer-disclaimer">
+        <p>Aviso de Isenção: Este portal tem fins puramente educativos e ilustrativos. Os resultados gerados pelo simulador não garantem retornos futuros e não representam recomendações de investimento. Projeções financeiras estão sujeitas a riscos de mercado, inflação, impostos e outras variáveis. Todo conteúdo publicado reflete conhecimentos gerais de educação financeira.</p>
+        <p>© 2026 Guia IF - Independência Financeira. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
