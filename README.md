@@ -53,3 +53,9 @@ guia-if/
 ├── script.js       # Estado, bindings, cálculo e comparador
 ├── LICENSE         # Licença MIT
 └── README.md       # Documentação do projeto
+
+Aviso de isenção
+Este portal tem fins exclusivamente educativos e ilustrativos. Projeções, métricas e artigos não constituem recomendação de investimento, consultoria financeira, jurídica ou fiscal, nem garantem rentabilidade futura.
+
+Licença
+Este projeto está licenciado sob a Licença MIT. Consulte o arquivo LICENSE para mais detalhes.
