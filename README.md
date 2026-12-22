@@ -10,7 +10,7 @@
 
 O projeto é um site estático 100% *client-side*, publicado diretamente via **GitHub Pages**:
 
-🔗 **Acesse o simulador:** `https://tdecamargo.github.io/guia-if/`
+🔗 **Acesse o simulador:** `https://tdecamargo.github.io/Guia-IF/`
 
 ### Como ativar ou atualizar a publicação no GitHub Pages
 
